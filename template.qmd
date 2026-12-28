@@ -52,17 +52,10 @@ aps:
   stage: initial     # initial = figures embedded; final = captions only
   floats: end        # end = after Literature Cited; inline = where written
 bibliography: references.bib
-csl: _extensions/aps/aps.csl
-# Same "Fig." and "Eq." wording in HTML; the APS formats set it for PDF and Word
-crossref:
-  fig-title: "Fig."
-  fig-prefix: "Fig."
-  eq-prefix: "Eq."
-  title-delim: "."
-  subref-labels: alpha A
 format:
   aps-pdf: default
   aps-docx: default
+  aps-html: default
 ---
 
 ## Introduction

@@ -4,7 +4,7 @@ version: 0.1.0
 quarto-required: ">=1.7.0"
 contributes:
   formats:
-    # Options shared by aps-pdf and aps-docx
+    # Options shared by aps-pdf, aps-docx and aps-html
     common:
       csl: aps.csl
       number-sections: false
@@ -51,3 +51,5 @@ contributes:
     docx:
       # Rebuilt from aps-base.docx on every render; edit aps-base.docx, not this
       reference-doc: aps-reference.docx
+    # The common options (citation style, Fig./Eq. wording) are all HTML needs
+    html: default

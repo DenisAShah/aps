@@ -1,10 +1,12 @@
 # APS journals: Quarto extension
 
 Formats a Quarto manuscript for American Phytopathological Society journals.
-One draft gives two outputs:
+One draft gives three outputs:
 
 - `aps-pdf`: PDF for initial submission
 - `aps-docx`: Word for co-authors and the accepted version
+- `aps-html`: web page with the APS citation style and "Fig. 1", "Eq. 1" wording. It does
+  not have the title page, line numbers, or APS section order of the other two.
 
 Rules follow the [APS Information for Authors](https://apsjournals.apsnet.org/page/authorinformation)
 and the [APS Author Checklist](https://apsjournals.apsnet.org/pb-assets/APSjournals_AuthorChecklist-1586798789600.pdf).
@@ -14,7 +16,7 @@ installation for the PDF. If you have no LaTeX, run `quarto install tinytex` onc
 
 ## 1. Try the example first
 
-This shows that your computer can produce both files before you touch your draft.
+This shows that your computer can produce the files before you touch your draft.
 In a terminal, change to this folder and render:
 
 ```
@@ -22,24 +24,36 @@ cd path/to/aps
 quarto render template.qmd
 ```
 
-You should get `template.pdf` and `template.docx`, 8 pages each.
+You should get `template.pdf` and `template.docx`, 8 pages each, and `template.html`.
 
 ## 2. Add the format to your draft
 
 Commit or back up your draft first.
 
 **a. Install.** In Positron (RStudio or other IDE), open your manuscript project, then open a terminal.
-You must be in the folder that holds `_quarto.yml`. Give the path to this folder
-(the one containing this README), in quotes if it has spaces:
+You must be in the folder that holds `_quarto.yml`. Use one of these, not both:
 
 ```
-quarto add "path/to/aps"
+quarto add DenisAShah/aps      # from GitHub
+quarto add "path/to/aps"       # from a folder on your computer
 ```
 
-Answer yes to the prompts. This copies the format to `_extensions/aps/` in your
-project. Each paper keeps its own copy, so repeat this step for each paper.
+Answer yes to the prompts. Each paper keeps its own copy, so repeat this step for
+each paper.
 
-**b. Edit `_quarto.yml`.** Replace `docx: default` with the two APS formats, and
+Quarto chooses the install folder, and an extension cannot change it
+([Quarto documentation](https://quarto.org/docs/extensions/distributing)):
+
+| Installed from | Folder in your project |
+|---|---|
+| GitHub | `_extensions/DenisAShah/aps/` |
+| A local folder | `_extensions/aps/` |
+
+The APS formats work the same from either. If a project has both folders, delete one;
+otherwise Quarto may use the older copy.
+
+**b. Edit `_quarto.yml`.** Replace `html:` with `aps-html:` and `docx: default`
+with the PDF and Word formats, and
 delete any `pdf:` block and line-number LaTeX you may have added earlier:
 
 ```yaml
@@ -50,23 +64,19 @@ manuscript:
   article: index.qmd
 
 format:
-  html:
+  aps-html:
     comments:
       hypothesis: true
   aps-pdf: default
   aps-docx: default
   jats: default
 
-# At the left margin, so the HTML and JATS output use the APS style too
-csl: _extensions/aps/aps.csl
-
 execute:
   freeze: auto
 ```
 
-The extension applies `aps.csl` only to `aps-pdf` and `aps-docx`. Without the `csl:`
-line, HTML uses Quarto's default Chicago style (article titles in quotation marks and
-Title Case).
+Use `aps-html`, not `html`. Plain `html` does not use the extension, so references appear
+in Quarto's default Chicago style (article titles in quotation marks and Title Case).
 
 `freeze: auto` reruns code when the source changes. With `freeze: true`, a project
 render keeps old results even after you edit a chunk.
@@ -74,8 +84,8 @@ render keeps old results even after you edit a chunk.
 **c. Edit the YAML at the top of `index.qmd`.**
 
 - `index.qmd` is typically the name of the main Quarto document specified in `_quarto.yml` (under manuscript:); see [Creating a Manuscript Project](https://quarto.org/docs/manuscripts/components.html#create) in the Quarto documentation for more details.  
-- Delete any `csl:` line here, or change it to `csl: _extensions/aps/aps.csl`. A
-  different style named here overrides the one above and the one in the extension.
+- Delete any `csl:` line, here and in `_quarto.yml`. The APS formats find `aps.csl`
+  themselves, and a `csl:` line overrides that.
 - If you have `number-sections: true`, change it to `false`; APS headings are unnumbered.
 - List 3 to 10 keywords.
 - Add:
@@ -92,6 +102,7 @@ aps:
 quarto render index.qmd                  # all formats in _quarto.yml
 quarto render index.qmd --to aps-pdf     # PDF only
 quarto render index.qmd --to aps-docx    # Word only
+quarto render index.qmd --to aps-html    # HTML only
 ```
 
 Use your own file name if the draft is not `index.qmd`. Inside a manuscript project
@@ -147,18 +158,7 @@ In the PDF, search for `??` and `?@`. In Word, also:
 The last one needs a label on the heading: `## Materials and Methods {#sec-methods}`.
 Figure, table, and equation labels must start with `fig-`, `tbl-`, and `eq-`.
 
-The extension sets this wording for PDF and Word only. For the same wording in
-HTML, add this to `_quarto.yml`, starting at the left margin (not under `format:`).
-`template.qmd` already has it in its own YAML:
-
-```yaml
-crossref:
-  fig-title: "Fig."
-  fig-prefix: "Fig."
-  eq-prefix: "Eq."
-  title-delim: "."
-  subref-labels: alpha A
-```
+The three APS formats set this wording, so you do not need a `crossref:` block.
 
 In HTML, panels are cited as "Fig. 2 (A)" rather than "Fig. 2A".
 
@@ -176,10 +176,10 @@ All go under `aps:` in the YAML of the draft.
 
 ## 6. Start a new paper
 
-In an empty folder, this copies the example and installs the format:
+In an empty folder, this copies the example and installs the format. The `.qmd` file is named after the folder:
 
 ```
-quarto use template "path/to/aps"
+quarto use template DenisAShah/aps
 ```
 
 ## 7. Known limits
@@ -194,7 +194,8 @@ quarto use template "path/to/aps"
 - Two same-year papers by the same authors are cited as "2012a, 2012b", not the
   APS form "2012a, b". See section 8.
 - Setting your own `reference-doc` turns off the automatic Word header. To change
-  Word styles, edit `_extensions/aps/aps-base.docx`, not `aps-reference.docx`.
+  Word styles, edit `aps-base.docx` in the installed extension folder, not
+  `aps-reference.docx`.
 
 ## 8. Changes to the citation style
 
@@ -281,7 +282,7 @@ paper with the same first author in one bracket, for example `[@a; @b; @c]`.
 
 | File in `_extensions/aps/` | Purpose |
 |---|---|
-| `_extension.yml` | Settings for both formats |
+| `_extension.yml` | Settings for the three formats |
 | `aps.lua` | Title page, section order, checks |
 | `word-panels.lua` | Fits side-by-side panels in Word |
 | `header.tex` | PDF fonts, spacing, line numbers, header |
