@@ -1,0 +1,53 @@
+title: APS Journals Manuscript
+author: Denis A. Shah
+version: 0.1.0
+quarto-required: ">=1.7.0"
+contributes:
+  formats:
+    # Options shared by aps-pdf and aps-docx
+    common:
+      csl: aps.csl
+      number-sections: false
+      toc: false
+      tbl-cap-location: top
+      fig-cap-location: bottom
+      fig-dpi: 300
+      execute:
+        echo: false
+        warning: false
+        message: false
+      crossref:
+        fig-title: "Fig."
+        fig-prefix: "Fig."
+        tbl-title: "Table"
+        tbl-prefix: "Table"
+        eq-prefix: "Eq."
+        subref-labels: alpha A
+        # Escaped because Quarto reads a bare "." in an extension as a file path
+        title-delim: "\\."
+      filters:
+        # Runs after Quarto has numbered figures and tables, before it draws them
+        - at: post-quarto
+          path: aps.lua
+        # Runs after Quarto has laid out figure panels
+        - at: post-render
+          path: word-panels.lua
+    pdf:
+      pdf-engine: lualatex
+      documentclass: article
+      papersize: letter
+      fontsize: 12pt
+      geometry:
+        - margin=1in
+        - headheight=30pt
+      indent: true
+      colorlinks: false
+      fig-pos: "htbp"
+      template-partials:
+        - partials/title.tex
+        - partials/before-body.tex
+      include-in-header:
+        - header.tex
+    docx:
+      # Rebuilt from aps-base.docx on every render; edit aps-base.docx, not this
+      reference-doc: aps-reference.docx

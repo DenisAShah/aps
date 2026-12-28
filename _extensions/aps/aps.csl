@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" page-range-format="expanded" default-locale="en-US">
+  <info>
+    <title>American Phytopathological Society (Quarto extension variant)</title>
+    <title-short>APS</title-short>
+    <id>aps-quarto-variant</id>
+    <link href="http://www.zotero.org/styles/american-phytopathological-society" rel="template"/>
+    <link href="https://apsjournals.apsnet.org/page/authorinformation#litcited" rel="documentation"/>
+    <author>
+      <name>Julian Onions</name>
+      <email>julian.onions@gmail.com</email>
+    </author>
+    <contributor>
+      <name>Steve Kronmiller</name>
+      <email>skronmiller@scisoc.org</email>
+    </contributor>
+    <contributor>
+      <name>Anuj Sharma</name>
+      <email>rknx@outlook.com</email>
+    </contributor>
+    <contributor>
+      <name>Patrick O'Brien</name>
+      <uri>https://citationstyler.com/</uri>
+      <email>info@citationstyler.com</email>
+    </contributor>
+    <category citation-format="author-date"/>
+    <summary>Modified from the CSL repository style. Sort order, books, chapters, theses, reports, web pages, DOI display, and page ranges follow the APS Information for Authors and references in recent APS papers. See section 8 of the extension README.</summary>
+    <updated>2026-12-24T12:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <!-- APS prints page ranges with a hyphen, not an en dash -->
+  <locale xml:lang="en">
+    <terms>
+      <term name="page-range-delimiter">-</term>
+    </terms>
+  </locale>
+  <!-- "A. Editor and B. Editor, eds." -->
+  <macro name="editor">
+    <names variable="editor">
+      <name and="text" delimiter=", " delimiter-precedes-last="contextual" initialize-with=". "/>
+      <label form="short" prefix=", "/>
+    </names>
+  </macro>
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all" initialize-with=". " and="text" sort-separator=", " delimiter=", " delimiter-precedes-last="always"/>
+      <label form="short" prefix=", "/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <!-- Sorting only, never printed: every author, without "and" or commas -->
+  <macro name="author-sort">
+    <names variable="author">
+      <name name-as-sort-order="all" initialize-with=". " sort-separator=" " delimiter=" "/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <!-- Sorting only: number of authors -->
+  <macro name="author-count">
+    <names variable="author">
+      <name form="count"/>
+      <substitute>
+        <names variable="editor"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", " initialize-with=". "/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="doi">
+    <text variable="DOI" prefix="https://doi.org/"/>
+  </macro>
+  <!-- DOI if there is one, otherwise URL and access date -->
+  <macro name="access">
+    <choose>
+      <if variable="DOI">
+        <text macro="doi"/>
+      </if>
+      <else-if variable="URL accessed" match="all">
+        <group delimiter=" " suffix=".">
+          <text variable="URL"/>
+          <group delimiter=" " prefix="(" suffix=")">
+            <text term="accessed"/>
+            <date variable="accessed">
+              <date-part name="day" suffix=" "/>
+              <date-part name="month" suffix=" "/>
+              <date-part name="year"/>
+            </date>
+          </group>
+        </group>
+      </else-if>
+      <else>
+        <text variable="URL"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="title">
+    <text variable="title"/>
+  </macro>
+  <!-- "Publisher, City" -->
+  <macro name="publisher">
+    <group delimiter=", ">
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+    </group>
+  </macro>
+  <macro name="year-date">
+    <choose>
+      <if variable="issued">
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </if>
+      <else>
+        <text term="no date" form="short"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition" form="short"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="volume-book">
+    <text variable="volume" prefix="vol. "/>
+  </macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year">
+    <sort>
+      <!-- First author's surname -->
+      <key macro="author-short" names-min="1" names-use-first="1"/>
+      <!-- One author, then two, then three or more (all counted as 3) -->
+      <key macro="author-count" names-min="3" names-use-first="3"/>
+      <!-- Second author's surname, for two-author works -->
+      <key macro="author-short" names-min="3" names-use-first="1"/>
+      <key macro="year-date"/>
+      <!-- Same year: match the reference list, so 2012a precedes 2012b -->
+      <key macro="author-sort" names-min="99" names-use-first="99"/>
+      <key variable="title"/>
+    </sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", ">
+        <group delimiter=" ">
+          <text macro="author-short"/>
+          <text macro="year-date"/>
+        </group>
+        <text variable="locator"/>
+      </group>
+    </layout>
+  </citation>
+  <bibliography entry-spacing="0">
+    <sort>
+      <key macro="author-sort"/>
+      <key macro="year-date"/>
+      <key variable="title"/>
+    </sort>
+    <layout>
+      <group delimiter=" ">
+        <text macro="author" suffix="."/>
+        <date variable="issued" suffix=".">
+          <date-part name="year"/>
+        </date>
+        <choose>
+          <if type="thesis">
+            <!-- Title. Ph.D. thesis. University, City. -->
+            <text macro="title" suffix="."/>
+            <text variable="genre" suffix="."/>
+            <text macro="publisher" suffix="."/>
+            <text macro="doi"/>
+          </if>
+          <else-if type="chapter paper-conference entry-encyclopedia entry-dictionary" match="any">
+            <!-- Title. Pages 1-9 in: Book, 2nd ed. A. Editor, ed. Publisher, City. -->
+            <text macro="title" suffix="."/>
+            <choose>
+              <if variable="page">
+                <group delimiter=" ">
+                  <label variable="page" form="long" text-case="capitalize-first"/>
+                  <text variable="page"/>
+                  <text value="in:"/>
+                </group>
+              </if>
+              <else-if variable="container-title">
+                <text value="In:"/>
+              </else-if>
+            </choose>
+            <group delimiter=", " suffix=".">
+              <text variable="container-title"/>
+              <text macro="edition"/>
+              <text variable="collection-title"/>
+              <text macro="volume-book"/>
+            </group>
+            <text macro="editor" suffix="."/>
+            <text macro="publisher" suffix="."/>
+            <choose>
+              <if variable="page" match="none">
+                <text macro="doi"/>
+              </if>
+            </choose>
+          </else-if>
+          <else-if type="report">
+            <!-- Title. Number. Institution, City. DOI or URL -->
+            <text macro="title" suffix="."/>
+            <group delimiter=" " suffix=".">
+              <text variable="genre"/>
+              <text variable="number"/>
+            </group>
+            <text macro="publisher" suffix="."/>
+            <text macro="access"/>
+          </else-if>
+          <else-if variable="container-title">
+            <!-- Title. J. Abbrev. 12:34-56. DOI only without volume and pages -->
+            <text macro="title" suffix="."/>
+            <text macro="editor" suffix="."/>
+            <choose>
+              <if variable="volume page" match="any">
+                <group delimiter=" " suffix=".">
+                  <text variable="container-title" form="short"/>
+                  <group delimiter=":">
+                    <text variable="volume"/>
+                    <text variable="page"/>
+                  </group>
+                </group>
+              </if>
+              <else>
+                <text variable="container-title" form="short" suffix="."/>
+              </else>
+            </choose>
+            <choose>
+              <if variable="volume page" match="all"/>
+              <else>
+                <text macro="access"/>
+              </else>
+            </choose>
+          </else-if>
+          <else>
+            <!-- Books, web pages, and anything else -->
+            <group delimiter=", " suffix=".">
+              <text macro="title"/>
+              <text macro="edition"/>
+              <choose>
+                <if variable="collection-title" match="none">
+                  <text macro="volume-book"/>
+                </if>
+              </choose>
+            </group>
+            <choose>
+              <if variable="author">
+                <text macro="editor" suffix="."/>
+              </if>
+            </choose>
+            <text macro="publisher" suffix="."/>
+            <choose>
+              <if type="book" variable="publisher" match="all"/>
+              <else>
+                <text macro="access"/>
+              </else>
+            </choose>
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>

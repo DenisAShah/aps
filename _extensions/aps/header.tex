@@ -1,0 +1,52 @@
+% ---- 12-pt sans serif (Helvetica/Arial equivalent) ----
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{tgheros}
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyreheros}[
+    Extension = .otf, UprightFont = *-regular, BoldFont = *-bold,
+    ItalicFont = *-italic, BoldItalicFont = *-bolditalic]
+\fi
+
+% ---- Double spacing everywhere, including tables and captions ----
+% \linespread is used because setspace returns floats to single spacing.
+\linespread{1.655}
+\AtBeginDocument{\selectfont\raggedright\setlength{\parindent}{0.5in}}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+
+% ---- Continuous line numbers, including displayed equations ----
+\usepackage[mathlines]{lineno}
+\renewcommand{\linenumberfont}{\normalfont\footnotesize}
+\AtBeginDocument{\linenumbers}
+
+% ---- Running header: page at left, first author and journal at right ----
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\providecommand{\apsrunningauthor}{}
+\providecommand{\apsjournal}{}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\linespread{1}\small Page \thepage\ of \pageref*{LastPage}}
+\fancyhead[R]{\linespread{1}\small\shortstack[r]{\apsrunningauthor\\\textit{\apsjournal}}}
+
+% ---- Headings at text size ----
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-12pt}{1sp}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-6pt}{1sp}{\normalfont\normalsize\bfseries\itshape\raggedright}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}{-6pt}{1sp}{\normalfont\normalsize\itshape\raggedright}}
+\makeatother
+
+% ---- Captions left-aligned at text size ----
+\usepackage{caption}
+\captionsetup{justification=raggedright,singlelinecheck=false,font=normalsize}
+\captionsetup[subfigure]{justification=raggedright,singlelinecheck=false,font=normalsize}
+
+% ---- Panels lettered A, B, C ----
+\makeatletter
+\AtBeginDocument{\@ifundefined{c@subfigure}{}{\renewcommand{\thesubfigure}{\Alph{subfigure}}}}
+\makeatother

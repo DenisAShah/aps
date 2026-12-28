@@ -1,0 +1,155 @@
+---
+title: "Replace with a title of up to 150 characters naming the host, the disease, and the phenomenon"
+author:
+  - name: First A. Author
+    corresponding: true
+    email: first.author@example.edu
+    affiliations:
+      - department: Department of Plant Pathology
+        name: Example State University
+        city: Manhattan
+        state: KS
+        postal-code: 66506
+        country: USA
+  - name: Second B. Author
+    affiliations:
+      - department: Department of Plant Pathology
+        name: Example State University
+        city: Manhattan
+        state: KS
+        postal-code: 66506
+        country: USA
+      - name: Example Research Institute
+        city: Nanjing
+        postal-code: 210095
+        country: China
+  - name: Third C. Author
+    affiliations:
+      - department: Department of Statistics
+        name: Another University
+        city: Wooster
+        state: OH
+        postal-code: 44691
+        country: USA
+  - name: Fourth D. Author
+    affiliations:
+      - department: Department of Statistics
+        name: Another University
+        city: Wooster
+        state: OH
+        postal-code: 44691
+        country: USA
+keywords:
+  - "*Fusarium graminearum*"
+  - logistic regression
+  - wheat
+abstract: |
+  Replace this with one paragraph of up to 250 words. Scientific names such
+  as *Fusarium graminearum* stay italic.
+aps:
+  journal: Phytopathology
+  funding: "Example Agency Grant Number: 0000"
+  stage: initial     # initial = figures embedded; final = captions only
+  floats: end        # end = after Literature Cited; inline = where written
+bibliography: references.bib
+csl: _extensions/aps/aps.csl
+# Same "Fig." and "Eq." wording in HTML; the APS formats set it for PDF and Word
+crossref:
+  fig-title: "Fig."
+  fig-prefix: "Fig."
+  eq-prefix: "Eq."
+  title-delim: "."
+  subref-labels: alpha A
+format:
+  aps-pdf: default
+  aps-docx: default
+---
+
+## Introduction
+
+Ordinal ratings need suitable methods [@shah2004]. @knuth84 described
+literate programming.
+
+## Materials and Methods {#sec-methods}
+
+### Statistical model
+
+The model is shown in @eq-logit.
+
+$$
+\operatorname{logit}(p_i) = \beta_0 + \beta_1 x_i
+$$ {#eq-logit}
+
+Equation [-@eq-logit] was fitted by maximum likelihood. Paired equations share
+one number, as in @eq-pair.
+
+$$
+\begin{aligned}
+\operatorname{logit}(p_i) &= \beta_0 + \beta_1 x_i \\
+\operatorname{logit}(q_i) &= \gamma_0 + \gamma_1 x_i
+\end{aligned}
+$$ {#eq-pair}
+
+## Results
+
+The response rose with exposure, as seen in @fig-response. Figure
+[-@fig-response] starts this sentence. Panels are cited as @fig-panels-1 and
+@fig-panels-2. Estimates are in @tbl-estimates and @tbl-pipe. See the
+[Materials and Methods](#sec-methods) section for details.
+
+```{r}
+#| label: fig-response
+#| fig-cap: "Simulated response to exposure. Points are observations."
+#| fig-width: 5
+#| fig-height: 3.5
+set.seed(20261223)
+x <- 1:20
+y <- 2 + 0.5 * x + rnorm(20)
+par(mar = c(4, 4, 1, 1))
+plot(x, y, pch = 16, xlab = "Exposure", ylab = "Response", las = 1)
+```
+
+```{r}
+#| label: fig-panels
+#| fig-cap: "Distribution of the simulated variables."
+#| fig-subcap:
+#|   - "Exposure."
+#|   - "Response."
+#| layout-ncol: 2
+#| fig-width: 3
+#| fig-height: 2.75
+par(mar = c(4, 4, 1, 1))
+hist(x, main = "", xlab = "Exposure", col = "grey80")
+hist(y, main = "", xlab = "Response", col = "grey80")
+```
+
+```{r}
+#| label: tbl-estimates
+#| tbl-cap: "Least-squares estimates for the simulated response."
+fit <- coef(summary(lm(y ~ x)))
+knitr::kable(
+  data.frame(Term = c("Intercept", "Exposure"),
+             Estimate = fit[, 1], SE = fit[, 2], row.names = NULL),
+  digits = 2
+)
+```
+
+| Treatment | Plots | Incidence (%) |
+|:----------|------:|--------------:|
+| Control   |    12 |          34.1 |
+| Fungicide |    12 |          11.8 |
+
+: A table typed directly in Markdown. {#tbl-pipe}
+
+## Discussion
+
+Discuss the results here.
+
+## Acknowledgments
+
+Acknowledge assistance here.
+
+## Literature Cited
+
+::: {#refs}
+:::

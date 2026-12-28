@@ -1,0 +1,22 @@
+# R session and IDE state
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Local environment variables / credentials
+.Renviron
+.luarc.json
+
+# html output and associated files/folders like cache
+*_cache
+*_files
+
+# The html, docx and pdf files created by compiling template.qmd
+template.html
+template.docx
+template.pdf
+
+# The html file created by compiling README.qmd
+README.html
+/.luarc.json
